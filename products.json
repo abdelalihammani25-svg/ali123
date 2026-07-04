@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "name": "Smartphone Pro X",
+    "price": 899.99,
+    "category": "Électronique",
+    "image": "https://placehold.co/300x300/1a1a2e/e94560?text=Smartphone",
+    "description": "Smartphone haut de gamme avec écran OLED 6.7\""
+  },
+  {
+    "id": 2,
+    "name": "Casque Audio Bluetooth",
+    "price": 149.99,
+    "category": "Audio",
+    "image": "https://placehold.co/300x300/16213e/0f3460?text=Casque",
+    "description": "Casque sans fil avec réduction de bruit active"
+  },
+  {
+    "id": 3,
+    "name": "Montre Connectée",
+    "price": 249.99,
+    "category": "Électronique",
+    "image": "https://placehold.co/300x300/0f3460/e94560?text=Montre",
+    "description": "Montre intelligente avec suivi d'activité et GPS"
+  },
+  {
+    "id": 4,
+    "name": "Enceinte Portable",
+    "price": 79.99,
+    "category": "Audio",
+    "image": "https://placehold.co/300x300/1a1a2e/533483?text=Enceinte",
+    "description": "Enceinte Bluetooth étanche 20h d'autonomie"
+  },
+  {
+    "id": 5,
+    "name": "Ordinateur Portable Ultra",
+    "price": 1299.99,
+    "category": "Électronique",
+    "image": "https://placehold.co/300x300/16213e/e94560?text=Laptop",
+    "description": "PC portable 15.6\" i7 16Go RAM 512Go SSD"
+  },
+  {
+    "id": 6,
+    "name": "Sac à Dos Urbain",
+    "price": 59.99,
+    "category": "Mode",
+    "image": "https://placehold.co/300x300/0f3460/533483?text=Sac",
+    "description": "Sac à dos 25L avec compartiment laptop"
+  },
+  {
+    "id": 7,
+    "name": "Chaussures de Sport",
+    "price": 119.99,
+    "category": "Mode",
+    "image": "https://placehold.co/300x300/1a1a2e/e94560?text=Chaussures",
+    "description": "Chaussures running légères et confortables"
+  },
+  {
+    "id": 8,
+    "name": "Tablette Graphique",
+    "price": 399.99,
+    "category": "Électronique",
+    "image": "https://placehold.co/300x300/16213e/0f3460?text=Tablette",
+    "description": "Tablette 11\" avec stylet inclus 256Go"
+  },
+  {
+    "id": 9,
+    "name": "Lampe Connectée",
+    "price": 39.99,
+    "category": "Maison",
+    "image": "https://placehold.co/300x300/0f3460/e94560?text=Lampe",
+    "description": "Lampe LED intelligente 16M couleurs"
+  },
+  {
+    "id": 10,
+    "name": "Clavier Mécanique",
+    "price": 89.99,
+    "category": "Électronique",
+    "image": "https://placehold.co/300x300/1a1a2e/533483?text=Clavier",
+    "description": "Clavier gaming RGB switches Cherry MX"
+  },
+  {
+    "id": 11,
+    "name": "Lunettes de Soleil",
+    "price": 45.99,
+    "category": "Mode",
+    "image": "https://placehold.co/300x300/16213e/e94560?text=Lunettes",
+    "description": "Lunettes polarisées anti-UV"
+  },
+  {
+    "id": 12,
+    "name": "Cafetière Expresso",
+    "price": 199.99,
+    "category": "Maison",
+    "image": "https://placehold.co/300x300/0f3460/0f3460?text=Cafetière",
+    "description": "Machine à expresso automatique 15 bars"
+  }
+]

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaShop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="#" class="logo">Nexa<span>Shop</span></a>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Rechercher...">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+      </div>
+      <div class="nav-right">
+        <button id="cartBtn" class="cart-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="21" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="filters-bar">
+    <div class="filters-inner">
+      <div class="filter-chip">
+        <select id="categoryFilter">
+          <option value="all">Toutes catégories</option>
+        </select>
+      </div>
+      <div class="filter-chip">
+        <select id="sortFilter">
+          <option value="default">Trier</option>
+          <option value="price-asc">Prix ↑</option>
+          <option value="price-desc">Prix ↓</option>
+          <option value="name">Nom A-Z</option>
+        </select>
+      </div>
+      <div class="filter-chip price-slider">
+        <label>Prix max: <span id="priceValue">2000</span>$</label>
+        <input type="range" id="priceRange" min="0" max="2000" value="2000">
+      </div>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="products" id="productsContainer">
+      <div class="loader">
+        <div class="spinner"></div>
+        <p>Chargement des produits...</p>
+      </div>
+    </div>
+  </main>
+
+  <div class="overlay" id="cartOverlay"></div>
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h2>Finaliser la commande</h2>
+      <button id="closeCart">&times;</button>
+    </div>
+
+    <div class="checkout-steps" id="checkoutSteps">
+      <div class="step-item active" data-step="1"><span class="step-num">1</span> Panier</div>
+      <div class="step-item" data-step="2"><span class="step-num">2</span> Adresse</div>
+      <div class="step-item" data-step="3"><span class="step-num">3</span> Paiement</div>
+      <div class="step-item" data-step="4"><span class="step-num">4</span> Confirmation</div>
+    </div>
+
+    <div class="checkout-body" id="checkoutBody">
+      <!-- Step 1: Cart -->
+      <div class="step-panel active" id="step1">
+        <div class="cart-items" id="cartContent">
+          <p class="empty-cart">Votre panier est vide.</p>
+        </div>
+        <div class="step-actions">
+          <button class="btn-primary" id="step1Next">Continuer &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Address -->
+      <div class="step-panel" id="step2">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="addrName">Nom complet</label>
+            <input type="text" id="addrName" placeholder="Jean Dupont">
+          </div>
+          <div class="form-group full">
+            <label for="addrEmail">Email</label>
+            <input type="email" id="addrEmail" placeholder="jean@email.com">
+          </div>
+          <div class="form-group full">
+            <label for="addrLine">Adresse</label>
+            <input type="text" id="addrLine" placeholder="123 Rue de Paris">
+          </div>
+          <div class="form-group">
+            <label for="addrCity">Ville</label>
+            <input type="text" id="addrCity" placeholder="Paris">
+          </div>
+          <div class="form-group">
+            <label for="addrZip">Code postal</label>
+            <input type="text" id="addrZip" placeholder="75001">
+          </div>
+          <div class="form-group full">
+            <label for="addrPhone">Téléphone</label>
+            <input type="tel" id="addrPhone" placeholder="06 12 34 56 78">
+          </div>
+        </div>
+        <div class="step-actions">
+          <button class="btn-outline" id="step2Back">&larr; Retour</button>
+          <button class="btn-primary" id="step2Next">Continuer &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Payment -->
+      <div class="step-panel" id="step3">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="cardName">Titulaire de la carte</label>
+            <input type="text" id="cardName" placeholder="JEAN DUPONT">
+          </div>
+          <div class="form-group full">
+            <label for="cardNumber">Numéro de carte</label>
+            <input type="text" id="cardNumber" placeholder="4242 4242 4242 4242" maxlength="19">
+          </div>
+          <div class="form-group">
+            <label for="cardExpiry">Date d'expiration</label>
+            <input type="text" id="cardExpiry" placeholder="MM/AA">
+          </div>
+          <div class="form-group">
+            <label for="cardCvv">CVV</label>
+            <input type="text" id="cardCvv" placeholder="123" maxlength="4">
+          </div>
+        </div>
+        <div class="step-actions">
+          <button class="btn-outline" id="step3Back">&larr; Retour</button>
+          <button class="btn-primary" id="step3Next">Payer &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Confirmation -->
+      <div class="step-panel" id="step4">
+        <div class="confirmation">
+          <div class="conf-check">&#10003;</div>
+          <h2>Commande confirmée !</h2>
+          <p class="conf-msg">Merci pour votre achat. Un email de confirmation vous sera envoyé.</p>
+          <div class="conf-order" id="confOrder"></div>
+          <div class="conf-details" id="confDetails"></div>
+          <button class="btn-primary" id="step4Done">Continuer mes achats</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-footer" id="checkoutFooter">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">0.00 $</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
